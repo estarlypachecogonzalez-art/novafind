@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NovaFind</title>
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f172a">
+
+<style>
+body {
+  margin:0;
+  font-family: -apple-system;
+  background:#0f172a;
+  color:white;
+  text-align:center;
+}
+
+input {
+  width:80%;
+  padding:12px;
+  border-radius:20px;
+  border:none;
+}
+
+.card {
+  background:#1e293b;
+  margin:15px;
+  border-radius:15px;
+  overflow:hidden;
+}
+
+.card img {
+  width:100%;
+}
+</style>
+</head>
+
+<body>
+
+<h2>🔎 NovaFind</h2>
+
+<input id="search" placeholder="Buscar producto...">
+<br><br>
+<button onclick="buscar()">Buscar</button>
+
+<div id="feed"></div>
+
+<script>
+function buscar(){
+  let q = document.getElementById("search").value;
+  let feed = document.getElementById("feed");
+  feed.innerHTML = "";
+
+  for(let i=0;i<4;i++){
+    feed.innerHTML += `
+    <div class="card">
+      <img src="https://source.unsplash.com/400x300/?${q}">
+      <h3>${q}</h3>
+    </div>`;
+  }
+}
+</script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("service-worker.js");
+}
+</script>
+
+</body>
+</html>
