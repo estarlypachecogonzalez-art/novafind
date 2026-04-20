@@ -5,23 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NovaFind</title>
 
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0f172a">
-
 <style>
 body {
-  margin:0;
-  font-family: -apple-system;
+  font-family: Arial;
   background:#0f172a;
   color:white;
   text-align:center;
 }
 
 input {
-  width:80%;
-  padding:12px;
+  padding:10px;
   border-radius:20px;
-  border:none;
+  width:70%;
 }
 
 .card {
@@ -29,10 +24,20 @@ input {
   margin:15px;
   border-radius:15px;
   overflow:hidden;
+  padding-bottom:10px;
 }
 
 .card img {
   width:100%;
+  height:200px;
+  object-fit:cover;
+}
+
+button {
+  margin:5px;
+  padding:8px;
+  border:none;
+  border-radius:10px;
 }
 </style>
 </head>
@@ -41,31 +46,47 @@ input {
 
 <h2>🔎 NovaFind</h2>
 
-<input id="search" placeholder="Buscar producto...">
+<input id="search" placeholder="Ej: audífonos, zapatillas...">
 <br><br>
 <button onclick="buscar()">Buscar</button>
 
 <div id="feed"></div>
 
 <script>
+function crear(query){
+  let q = encodeURIComponent(query);
+  let img = `https://source.unsplash.com/400x300/?${query}`;
+
+  return `
+  <div class="card">
+    <img src="${img}">
+    <h3>${query}</h3>
+
+    <a href="https://www.amazon.com/s?k=${q}" target="_blank">
+      <button>Amazon</button>
+    </a>
+
+    <a href="https://www.aliexpress.com/wholesale?SearchText=${q}" target="_blank">
+      <button>AliExpress</button>
+    </a>
+
+    <a href="https://www.temu.com/search_result.html?search_key=${q}" target="_blank">
+      <button>Temu</button>
+    </a>
+
+  </div>
+  `;
+}
+
 function buscar(){
-  let q = document.getElementById("search").value;
+  let query = document.getElementById("search").value;
   let feed = document.getElementById("feed");
+
   feed.innerHTML = "";
 
-  for(let i=0;i<4;i++){
-    feed.innerHTML += `
-    <div class="card">
-      <img src="https://source.unsplash.com/400x300/?${q}">
-      <h3>${q}</h3>
-    </div>`;
+  for(let i=0;i<5;i++){
+    feed.innerHTML += crear(query);
   }
-}
-</script>
-
-<script>
-if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("service-worker.js");
 }
 </script>
 
